@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+           xsi:type="MailApp">
+
+  <Id>f7c2a1b0-1234-4abc-9f00-000000000001</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>ASL Caserta</ProviderName>
+  <DisplayName DefaultValue="Invia al Flow" />
+  <Description DefaultValue="Invia questa email al flusso Power Automate" />
+
+  <IconUrl DefaultValue="https://outlook.office.com/mail/icon16.png" />
+  <HighResolutionIconUrl DefaultValue="https://outlook.office.com/mail/icon32.png" />
+
+  <Hosts>
+    <Host Name="Mailbox" />
+  </Hosts>
+
+  <Requirements>
+    <Sets DefaultMinVersion="1.5">
+      <Set Name="Mailbox" />
+    </Sets>
+  </Requirements>
+
+  <FormSettings>
+    <Form xsi:type="ItemRead" />
+  </FormSettings>
+
+  <Permissions>ReadWriteMailbox</Permissions>
+
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read" />
+  </Rule>
+
+  <VersionOverrides xsi:type="mailappor:VersionOverrides" Version="1.0">
+
+    <mailappor:Hosts>
+      <mailappor:Host xsi:type="mailappor:Mailbox">
+
+        <mailappor:ExtensionPoint xsi:type="mailappor:MessageReadCommandSurface">
+
+          <mailappor:OfficeTab id="TabDefault">
+            <mailappor:Group id="FlowGroup" label="Automazioni">
+              <mailappor:Control xsi:type="mailappor:Button" id="SendToFlowButton">
+                <mailappor:Label resid="btnLabel" />
+                <mailappor:Supertip>
+                  <mailappor:Title resid="btnLabel" />
+                  <mailappor:Description resid="btnDesc" />
+                </mailappor:Supertip>
+                <mailappor:Icon>
+                  <mailappor:Image size="16" resid="icon16" />
+                  <mailappor:Image size="32" resid="icon32" />
+                </mailappor:Icon>
+
+                <mailappor:Action xsi:type="mailappor:ExecuteFunction">
+                  <mailappor:FunctionName>sendToFlow</mailappor:FunctionName>
+                </mailappor:Action>
+
+              </mailappor:Control>
+            </mailappor:Group>
+          </mailappor:OfficeTab>
+
+        </mailappor:ExtensionPoint>
+
+      </mailappor:Host>
+    </mailappor:Hosts>
+
+    <mailappor:Resources>
+
+      <bt:Images>
+        <bt:Image id="icon16" DefaultValue="https://outlook.office.com/mail/icon16.png" />
+        <bt:Image id="icon32" DefaultValue="https://outlook.office.com/mail/icon32.png" />
+      </bt:Images>
+
+      <bt:Urls>
+        <bt:Url id="commands" DefaultValue="https://raw.githubusercontent.com/UOCTIED/OutlookAddinFlow/main/commands.html" />
+        <bt:Url id="taskpane" DefaultValue="https://raw.githubusercontent.com/UOCTIED/OutlookAddinFlow/main/taskpane.html" />
+      </bt:Urls>
+
+      <bt:ShortStrings>
+        <bt:String id="btnLabel" DefaultValue="Invia al Flow" />
+      </bt:ShortStrings>
+
+      <bt:LongStrings>
+        <bt:String id="btnDesc" DefaultValue="Invia questa email al flusso Power Automate" />
+      </bt:LongStrings>
+
+    </mailappor:Resources>
+
+    <mailappor:FunctionFile resid="commands" />
+
+  </VersionOverrides>
+
+</OfficeApp>
